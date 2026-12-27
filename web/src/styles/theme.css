@@ -1,0 +1,74 @@
+/*
+  Design tokens: Red Bull Gaming Hub PXL Hasselt, balie.
+
+  Het palet komt uit het logo van de hub:
+    marine  #1c2d50  (het schild)        → achtergronden en vlakken
+    cyaan   #00a7c4  (de rand, de wereldbol) → "aan de muur", "terug" en alle acties
+    geel    #fcc600  (de zon)            → uitgeleend
+    rood    #d80942  (de stieren)        → vermist, en alleen dat
+    zilver  #e6e8eb  (de letters)        → tekst
+
+  Elke kleur heeft één betekenis. Zo lees je de balie zonder na te denken.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Merk (uit het logo) */
+  --hub-navy: #1c2d50;
+  --hub-cyan: #00a7c4;
+  --hub-yellow: #fcc600;
+  --hub-red: #d80942;
+  --hub-silver: #e6e8eb;
+
+  /* Marine, van diep naar licht */
+  --ink-950: #0a1428;  /* pagina */
+  --ink-900: #111e3a;  /* panelen */
+  --ink-850: #172645;  /* hover in een paneel */
+  --ink-800: #1c2d50;  /* tegels, knoppen: het schild uit het logo */
+  --ink-700: #263c66;
+  --ink-600: #34507f;
+
+  /* Cyaan: acties en "aan de muur" */
+  --accent: var(--hub-cyan);
+  --accent-strong: #19bdd9;   /* hover van de hoofdknop */
+  --accent-text: #6fd3e4;     /* cyaan als tekst op marine: beter leesbaar */
+  --on-accent: #06172b;
+
+  /* Tekst */
+  --text: #eef0f4;
+  --text-soft: #aab6cc;
+  --text-faint: #6e80a2;
+
+  /* Lijnen */
+  --line: rgb(230 232 235 / 0.08);
+  --line-strong: rgb(230 232 235 / 0.16);
+
+  /* Betekenis */
+  --lent: var(--hub-yellow);
+  --missing: #ff4d74;         /* het stierenrood, iets lichter zodat het leest op marine */
+  --ok: var(--accent-text);   /* terug aan de muur */
+  --info: var(--text-soft);
+
+  /* Typografie: één familie, twee breedtes */
+  --font-ui: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-md: 1rem;      /* 16 */
+  --text-lg: 1.25rem;   /* 20 */
+  --text-xl: 1.625rem;  /* 26 */
+  --text-2xl: 2.25rem;  /* 36 */
+
+  /* Vorm */
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 20px 50px -16px rgb(2 8 20 / 0.85);
+  --edge: inset 0 1px 0 rgb(255 255 255 / 0.05); /* lichtrandje bovenaan een vlak */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --topbar-height: 68px;
+}

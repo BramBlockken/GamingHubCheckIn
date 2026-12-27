@@ -1,0 +1,202 @@
+/* ---------- Startscherm ---------- */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.5rem 2rem;
+}
+
+.start__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.start__top .clock__date::first-letter {
+  text-transform: uppercase;
+}
+
+.start__main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(220px, 380px) minmax(0, 560px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding: 2rem 0;
+}
+
+/* De naam van de hub met een cyaan gloed erachter */
+.start__brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+
+.start__brand::before {
+  content: '';
+  position: absolute;
+  inset: -60% -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 167 196 / 0.32), rgb(0 167 196 / 0.08) 60%, transparent);
+  filter: blur(8px);
+}
+
+.start__brand-name,
+.start__brand-place {
+  position: relative;
+}
+
+.start__brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.start__brand-place {
+  margin-top: 0.75rem;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.start__title {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.start__text {
+  max-width: 44ch;
+  margin: 1rem 0 2rem;
+  font-size: var(--text-lg);
+  color: var(--text-soft);
+}
+
+.start__form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.start__input {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink-700);
+  border-radius: var(--radius-md);
+  color: var(--text-faint);
+  background: var(--ink-900);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.start__input:focus-within {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 4px rgb(0 167 196 / 0.15);
+}
+
+.start__input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: var(--text-lg);
+  color: var(--text);
+  background: transparent;
+}
+
+.start__recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.start__recent-label {
+  margin-right: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+}
+
+.start__person {
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.start__person:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.start__footer {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .start__main {
+    grid-template-columns: minmax(0, 520px);
+    gap: 2rem;
+  }
+}
+
+/* ---------- Permanentie in de bovenbalk ---------- */
+
+.duty {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+}
+
+.duty__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.duty__name {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.duty__since {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  .start__form {
+    flex-direction: column;
+  }
+
+  .duty {
+    gap: 0.5rem;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .duty__since,
+  .duty__stop-label {
+    display: none;
+  }
+}

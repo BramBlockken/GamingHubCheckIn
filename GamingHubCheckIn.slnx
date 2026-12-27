@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GamingHubCheckIn.Api/GamingHubCheckIn.Api.csproj" />
+    <Project Path="src/GamingHubCheckIn.AppLogic/GamingHubCheckIn.AppLogic.csproj" />
+    <Project Path="src/GamingHubCheckIn.Contracts/GamingHubCheckIn.Contracts.csproj" />
+    <Project Path="src/GamingHubCheckIn.Domain/GamingHubCheckIn.Domain.csproj" />
+    <Project Path="src/GamingHubCheckIn.Infrastructure/GamingHubCheckIn.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GamingHubCheckIn.Api.Tests/GamingHubCheckIn.Api.Tests.csproj" />
+    <Project Path="tests/GamingHubCheckIn.AppLogic.Tests/GamingHubCheckIn.AppLogic.Tests.csproj" />
+    <Project Path="tests/GamingHubCheckIn.Domain.Tests/GamingHubCheckIn.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

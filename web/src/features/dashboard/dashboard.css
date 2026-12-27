@@ -1,0 +1,522 @@
+/* ==========================================================
+   Balie: drie kolommen op een breed scherm.
+     links   wie is er binnen (en inchecken)
+     midden  de materiaalmuur
+     rechts  wat er net gebeurde
+   Past op één scherm; elke kolom scrollt zelf.
+   ========================================================== */
+
+.desk {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(320px, 1fr) minmax(520px, 1.45fr) minmax(260px, 0.75fr);
+  grid-template-areas: 'people wall feed';
+  gap: 1.25rem;
+  min-height: 0;
+  padding: 1.25rem 1.75rem 1.5rem;
+}
+
+.desk__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+
+.desk__people { grid-area: people; }
+.desk__wall   { grid-area: wall; }
+.desk__feed   { grid-area: feed; }
+
+.desk__notice {
+  padding: 1.25rem 1.75rem 0;
+}
+
+/* Kleiner scherm: "Net gebeurd" schuift onder de muur en de pagina mag scrollen */
+@media (max-width: 1240px) {
+  .shell--fit {
+    height: auto;
+    overflow: visible;
+  }
+
+  .desk {
+    grid-template-columns: minmax(360px, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'people wall'
+      'people feed';
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--text);
+}
+
+.input--compact {
+  width: 11rem;
+  height: 2.25rem;
+  font-size: var(--text-sm);
+}
+
+/* ---------- Binnen ---------- */
+
+.people {
+  flex: 1;
+  container-type: inline-size; /* zodat de rijen zich aanpassen aan de breedte van de kolom */
+}
+
+/* Smalle kolom: de knop "Materiaal" wordt een plusje, zodat de naam leesbaar blijft */
+@container (max-width: 430px) {
+  .person__lend-label {
+    display: none;
+  }
+
+  .person__actions .btn--sm {
+    width: 2rem;
+    padding: 0;
+  }
+}
+
+.people__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -0.6rem;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: var(--radius-md);
+  transition: background 0.15s;
+}
+
+.person:hover {
+  background: var(--ink-850);
+}
+
+.person + .person {
+  border-top: 1px solid var(--line);
+}
+
+.person:hover,
+.person:hover + .person {
+  border-top-color: transparent;
+}
+
+.person__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.person__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.person__name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.person__time {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+.person__gear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.person__nogear {
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+}
+
+.person__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Een item dat de student bij zich heeft (geel). Hover: wordt cyaan, want klikken = terug aan de muur. */
+.gear-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--lent);
+  background: color-mix(in srgb, var(--lent) 14%, transparent);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.gear-chip__undo {
+  display: none;
+}
+
+.gear-chip:hover:not(:disabled),
+.gear-chip:focus-visible {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.gear-chip:hover:not(:disabled) .gear-chip__type,
+.gear-chip:focus-visible .gear-chip__type {
+  display: none;
+}
+
+.gear-chip:hover:not(:disabled) .gear-chip__undo,
+.gear-chip:focus-visible .gear-chip__undo {
+  display: block;
+}
+
+/* ---------- Materiaalmuur ---------- */
+
+/* De muur is het hart van de balie: een zachte cyaan gloed bovenaan, zoals de wereldbol in het logo */
+.wall {
+  flex-shrink: 0;
+  background:
+    radial-gradient(120% 70% at 50% -25%, rgb(0 167 196 / 0.16), transparent 65%),
+    var(--ink-900);
+}
+
+.wall .panel__header {
+  flex-wrap: wrap;
+}
+
+/* Tellers die ook de legende zijn */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.tally__item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+
+.tally__item dd {
+  margin: 0;
+}
+
+.tally__item strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tally__item::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid transparent;
+  border-radius: 3px;
+}
+
+.tally__item--present::before {
+  background: var(--ink-700);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.tally__item--lent::before {
+  border-style: dashed;
+  border-color: var(--lent);
+  background: color-mix(in srgb, var(--lent) 15%, transparent);
+}
+
+.tally__item--missing::before {
+  border-style: dashed;
+  border-color: var(--missing);
+  background: color-mix(in srgb, var(--missing) 18%, transparent);
+}
+
+.tally__item--missing strong {
+  color: var(--missing);
+}
+
+.wall__racks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.rack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rack__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-faint);
+}
+
+.rack__name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rack__count {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+.rack__count strong {
+  color: var(--accent-text);
+}
+
+/* Altijd 8 haakjes breed, zodat de rijen netjes onder elkaar staan */
+.rack__pegs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/*
+  Een item aan een haakje. Het gaatje bovenaan maakt er een "tag" van.
+  Aan de muur: marine met een cyaan haakje. Weg: een gestippeld leeg vak met de naam erin.
+*/
+.peg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  height: 3.9rem;
+  padding: 0.65rem 0.25rem 0.35rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--ink-700), var(--ink-800));
+  box-shadow: var(--edge), 0 2px 0 rgb(2 8 20 / 0.35);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.15s;
+}
+
+.peg::before {
+  content: '';
+  position: absolute;
+  top: 0.38rem;
+  left: 50%;
+  width: 1rem;
+  height: 0.22rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  opacity: 0.75;
+  transform: translateX(-50%);
+}
+
+.peg__number {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.peg__who {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.peg--available:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.peg--lent,
+.peg--missing {
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.peg--lent {
+  color: var(--lent);
+  border-color: color-mix(in srgb, var(--lent) 75%, transparent);
+  background: color-mix(in srgb, var(--lent) 11%, var(--ink-900));
+}
+
+.peg--missing {
+  color: var(--missing);
+  border-color: var(--missing);
+  background: color-mix(in srgb, var(--missing) 15%, var(--ink-900));
+}
+
+.peg--lent::before,
+.peg--missing::before {
+  background: currentColor;
+  opacity: 0.4;
+}
+
+/* Klikken op een leeg vak = terug aan de muur: daarom wordt het cyaan */
+.peg--lent:hover:not(:disabled),
+.peg--missing:hover:not(:disabled) {
+  color: var(--accent-text);
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ink-900));
+}
+
+.peg--inactive {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.peg:disabled {
+  cursor: default;
+}
+
+.wall__hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+/* ---------- Net gebeurd ---------- */
+
+.recent {
+  flex: 1;
+  min-height: 9rem;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: -0.25rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.timeline__row {
+  display: grid;
+  grid-template-columns: 2.6rem 1.6rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  font-size: var(--text-sm);
+}
+
+.timeline__time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+.timeline__icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
+.timeline__text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-soft);
+}
+
+/* In de smalle rechterkolom mag de tekst omlopen */
+.desk__feed .timeline__row {
+  align-items: start;
+}
+
+.desk__feed .timeline__time {
+  padding-top: 0.2rem;
+}
+
+.desk__feed .timeline__text {
+  padding-top: 0.15rem;
+  white-space: normal;
+}
+
+/* ---------- Smallere schermen: alles onder elkaar ---------- */
+
+@media (max-width: 1240px) {
+  .people__list,
+  .timeline {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      'people'
+      'wall'
+      'feed';
+  }
+}
+
+@media (max-width: 560px) {
+  .desk {
+    padding: 1rem;
+  }
+
+  .rack__pegs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .person {
+    gap: 0.7rem;
+    padding-inline: 0.25rem;
+  }
+
+  /* Alleen het plusje: zo blijft er plaats voor de naam */
+  .person__lend-label {
+    display: none;
+  }
+}

@@ -1,0 +1,58 @@
+@Api = http://localhost:5015
+
+### Dashboard
+GET {{Api}}/api/dashboard
+
+############################################
+# DIENST
+############################################
+
+### Dienst starten
+POST {{Api}}/api/shifts
+Content-Type: application/json
+
+{ "volunteerName": "Bram Blockken" }
+
+### Dienst beëindigen
+POST {{Api}}/api/shifts/current/end
+
+############################################
+# BALIE
+############################################
+
+### Nieuwe student inchecken
+# @name checkIn
+POST {{Api}}/api/sessions
+Content-Type: application/json
+
+{ "fullName": "Jan Peeters" }
+
+### Studenten zoeken
+GET {{Api}}/api/students?search=jan
+
+### Bestaande student inchecken (Id uit de zoekresultaten)
+POST {{Api}}/api/sessions
+Content-Type: application/json
+
+{ "studentId": 1 }
+
+### Item uitlenen (item 1 = Headset 01)
+POST {{Api}}/api/sessions/{{checkIn.response.body.$.sessionId}}/loans
+Content-Type: application/json
+
+{ "itemId": 1 }
+
+### Uitchecken → 400 zolang er nog items uitgeleend zijn
+POST {{Api}}/api/sessions/{{checkIn.response.body.$.sessionId}}/checkout
+Content-Type: application/json
+
+{ "force": false }
+
+### Item terugnemen
+POST {{Api}}/api/items/1/return
+
+### Geforceerd uitchecken (openstaande items worden "vermist")
+POST {{Api}}/api/sessions/{{checkIn.response.body.$.sessionId}}/checkout
+Content-Type: application/json
+
+{ "force": true }
