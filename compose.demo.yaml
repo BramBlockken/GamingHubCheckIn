@@ -1,0 +1,30 @@
+# De openbare demo op gaminghub.bramblockken.com.
+# Elke bezoeker krijgt een eigen databank in het geheugen, die na 2 uur verdwijnt.
+
+name: gaminghub
+
+services:
+  gaminghub:
+    build:
+      context: .
+      args:
+        VITE_DEMO: "true"
+    image: gaminghub-demo
+    container_name: gaminghub
+    restart: unless-stopped
+    environment:
+      Demo__Enabled: "true"
+      DOTNET_EnableDiagnostics: "0"
+    networks: [web]
+    # Beperkt wat de container kan, omdat iedereen hem kan bereiken
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 200
+
+# Hetzelfde netwerk als de Cloudflare-tunnel. Er gaat geen poort open op de server.
+networks:
+  web:
+    external: true

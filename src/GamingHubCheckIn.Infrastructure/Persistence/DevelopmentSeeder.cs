@@ -12,7 +12,12 @@ public static class DevelopmentSeeder
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
         await db.Database.MigrateAsync(ct);
+        await AddItemsAsync(db, ct);
+    }
 
+    /// <summary>Het materiaal van de hub, als er nog niets in de database staat.</summary>
+    internal static async Task AddItemsAsync(AppDbContext db, CancellationToken ct)
+    {
         if (!await db.Items.AnyAsync(ct))
         {
             db.Items.AddRange(CreateSet("Headset", ItemType.Headset, 8));

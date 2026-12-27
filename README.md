@@ -51,7 +51,15 @@ De tests:
 
     dotnet test
 
+## Demo
+
+Op https://gaminghub.bramblockken.com kun je de app uitproberen met verzonnen gegevens. Elke bezoeker krijgt een eigen databank, die na 2 uur ongebruikt verdwijnt. Alles daarvoor staat in `src/GamingHubCheckIn.Api/Demo` en staat uit tenzij `Demo__Enabled` op `true` staat.
+
+De demo starten, met een Docker-netwerk `web`:
+
+    docker compose -f compose.demo.yaml up -d --build
+
 ## Beperkingen
 
-- Er is geen login. De vrijwilliger vult alleen een naam in, dus zet het zo niet op het internet.
+- Er is geen login. De vrijwilliger vult alleen een naam in, dus gebruik het buiten de demo alleen intern.
 - Een eerdere versie werkte met studentenkaarten via NFC. Die is vervangen door inchecken op naam.

@@ -16,8 +16,10 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("Default")));
+        services.AddSingleton(configuration);
+        services.AddScoped<IDatabaseLocation, ConfiguredDatabaseLocation>();
+        services.AddDbContext<AppDbContext>((provider, options) =>
+            options.UseSqlite(provider.GetRequiredService<IDatabaseLocation>().ConnectionString));
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
 
